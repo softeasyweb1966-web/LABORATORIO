@@ -1,0 +1,176 @@
+{
+  "ResultState": true,
+  "ProcesoId": 257459778,
+  "NumFactura": "FZ159",
+  "CodigoUnicoValidacion": "55be6e426464513b102c3e1ec00966724788a895322fdab251f11d869733f3d743ff94390932191cffb3c238a7ded184",
+  "FechaRadicacion": "2026-07-07T11:04:43.2854412-05:00",
+  "RutaArchivos": "C:\\Users\\User\\Desktop\\validador\\FZ159",
+  "Modulo": "FacturaElectronica",
+  "ModalidadPago": "Pago por evento.",
+  "PeriodoAtencion": {
+    "FechaInicio": "2026-04-01T00:00:00",
+    "FechaFin": "2026-06-30T00:00:00"
+  },
+  "ResultadosValidacion": [
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVG01",
+      "Descripcion": "Solo se podrá validar los RIPS si cumplen con la estructura establecida.",
+      "Observaciones": "El usuario reportado con el numero de documento y tipo documento no se encuentra en bases de datos oficiales.",
+      "PathFuente": "usuarios[10]",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - sexo del usuario M",
+      "PathFuente": "usuarios[26].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - Edad del usuario 78",
+      "PathFuente": "usuarios[23].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - sexo del usuario M",
+      "PathFuente": "usuarios[16].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - sexo del usuario M",
+      "PathFuente": "usuarios[15].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - Edad del usuario 64",
+      "PathFuente": "usuarios[14].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - Edad del usuario 89",
+      "PathFuente": "usuarios[13].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - sexo del usuario M",
+      "PathFuente": "usuarios[12].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - Edad del usuario 77",
+      "PathFuente": "usuarios[11].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - Edad del usuario 63",
+      "PathFuente": "usuarios[5].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - sexo del usuario M",
+      "PathFuente": "usuarios[2].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - sexo del usuario M",
+      "PathFuente": "usuarios[1].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC051",
+      "Descripcion": "La finalidad informada se puede validar con el sexo y la edad del usuario.",
+      "Observaciones": "Finalidad 15 - Edad del usuario 74",
+      "PathFuente": "usuarios[0].servicios.procedimiento[0].finalidadTecnologiaSalud",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC007",
+      "Descripcion": "La edad según la fecha de nacimiento debe coincidir con el tipo de documento registrado, excepto por el margen de tolerancia de un año",
+      "Observaciones": "El tipo de documento informado no es válido para la edad del usuario. excepto por el margen de tolernaci de un año menos un día",
+      "PathFuente": "usuarios[10].tipoDocumentoIdentificacion",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC096",
+      "Descripcion": "El código CUPS reportado debe existir y ser válido conforme a la tabla de referencia 'CUPSRips' en websispro.",
+      "Observaciones": "El código informado [890111] no existe en la tabla CUPSRips.",
+      "PathFuente": "usuarios[1].servicios.procedimiento[0].codProcedimiento",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC096",
+      "Descripcion": "El código CUPS reportado debe existir y ser válido conforme a la tabla de referencia 'CUPSRips' en websispro.",
+      "Observaciones": "El código informado [890111] no existe en la tabla CUPSRips.",
+      "PathFuente": "usuarios[0].servicios.procedimiento[0].codProcedimiento",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC096",
+      "Descripcion": "El código CUPS reportado debe existir y ser válido conforme a la tabla de referencia 'CUPSRips' en websispro.",
+      "Observaciones": "El código informado [890111] no existe en la tabla CUPSRips.",
+      "PathFuente": "usuarios[21].servicios.procedimiento[0].codProcedimiento",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC096",
+      "Descripcion": "El código CUPS reportado debe existir y ser válido conforme a la tabla de referencia 'CUPSRips' en websispro.",
+      "Observaciones": "El código informado [890111] no existe en la tabla CUPSRips.",
+      "PathFuente": "usuarios[20].servicios.procedimiento[0].codProcedimiento",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC096",
+      "Descripcion": "El código CUPS reportado debe existir y ser válido conforme a la tabla de referencia 'CUPSRips' en websispro.",
+      "Observaciones": "El código informado [890111] no existe en la tabla CUPSRips.",
+      "PathFuente": "usuarios[11].servicios.procedimiento[0].codProcedimiento",
+      "Fuente": "Rips"
+    },
+    {
+      "Clase": "NOTIFICACION",
+      "Codigo": "RVC096",
+      "Descripcion": "El código CUPS reportado debe existir y ser válido conforme a la tabla de referencia 'CUPSRips' en websispro.",
+      "Observaciones": "El código informado [890111] no existe en la tabla CUPSRips.",
+      "PathFuente": "usuarios[10].servicios.procedimiento[0].codProcedimiento",
+      "Fuente": "Rips"
+    }
+  ]
+}

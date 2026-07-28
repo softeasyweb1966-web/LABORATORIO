@@ -1,0 +1,151 @@
+Se necesita crear un aplicativo WEB para el manejo de un laboratorio clínico humano.
+
+Características del sistema :
+
+Se deben crear CRUDs para :
+
+1.Registro de usuarios (con roles y permisos)
+2.Registro de clientes (con listas de precio)
+3.Registro de CUPS
+4.Registro de Pacientes (con varias tablas de ayuda - países, ciudades/municipios y/o localidades para 	Bogotá, tipos de Identificación, tipos de usuario. cada una de estas tablas debe tener su CRUD)
+5.Registro de la numeración inicial de los consecutivos, prefacturas y recibos de caja por año que se le 	asignan a las muestras
+6.Registro de Atenciones, toma el consecutivo siguiente disponible, asigna fecha y hora de registro,
+	pide la identificación del paciente sino existe lo lleva a la creación del paciente si existe
+	trae la información del paciente y pasa a pedir la empresa, verifica la empresa si tiene tarifa
+	asignada trae en la ayuda solo los procedimientos relacionados en la tarifa sino la tiene trae 
+	todos los procedimientos de la lista general , paso seguido permite relacionar uno o varios exámenes luego va a la parte del pago, debe permitir 	que pague todo, que pague una parte y/o que no 	pague nada, lo que no pague se lo debe ir cargando a la empresa con la que está relacionada el 	paciente, si paga se debe permitir elegir una forma de pago, para las formas de pago también debe existir un CRUD. Nota debe haber un 	campo de 	autorización para todas las atenciones y si viene el CUPS de transporte debe abrir otro campo de autorizaciones especial para ese cups.  
+
+Opciones Adicionales :
+7. Prefacturas, se debe poder identificar todos los registros pendientes de pago por empresa y/o 	particulares, cada vez que se genera una prefactura se genera un informe detallado de los 
+	pacientes y losa servicios prestados a cada uno de ellos en detalle, además se marcan las 	atenciones como prefacturadas y se debe permitir registrar el pago a través de un recibo de caja
+	en donde se permite elegir la forma de pago efectivo, transferencia.., la prefactura se debe poder 	recuperar para efectos de consulta, así como los recibos de pago, con lo anterior podemos generar 	una cartera por cliente donde veamos tres informes básicos : Recaudos por un periodo seleccionado, 	Movimiento de cartera por un periodo seleccionado y estado de cuenta por cliente y/o paciente 	particular.
+8. Generación RIPS, se deben generar los RIPS en formato json y deben cumplir con el formato establecido 	por el ministerio de salud de Colombia, aquí es importante tener en cuenta que en el CUPS que 	corresponde a transporte se descuenta el valor que hayan pagado los pacientes, para generar este 	archivos debemos crear una opción de predeterminados donde podamos diligenciar los datos del 	facturador, algunos datos fijos de los procedimientos, debemos parametrizar el cups de transporte, 	porque en el ingreso de lasa atenciones si va el cups de transporte se debe habilitar un campo de 	autorización, para todas las demás atenciones va otro campo único de autorizaciones.
+	Importante unos RIPS se generan con factura y otros sin factura.
+
+9. Informes, se deben generar unos informes en excel y en pdf que se definen al final.
+10. BACKUP, se debe generar un BK automático de la BD DE POSTGRESS.
+
+CARACTERISTICAS DEL APLICATIVO:
+Se desarrolla en python, flask, pandas y con un motor de base de datos de Postgress.
+Inicialmente se genera un ejecutable para que corra en un solo equipo como localhost, se debe instalar
+el motor para manejar la BD POSTGRESS. El equipo donde se va a instalar inicialmente es el del laboratorio y no tiene nada del ambiente de desarrollo.
+Siempre se trabaja todo en un ambiente virtual, antes de instalar cualquier libreria, es decir las librerias solo se instalan en el ambiente virtual. 
+
+MENÚ PRINCIPAL :
+
+
+Administrador			Ingreso Atenciones	Cartera		Generación Rips	   Informes     Gerencial		INICIO    SALIR
+	Tablas Pacientes	Apertura		Prefacturas	Con Factura	   Excel	Análisis Empresa
+	Tablas Sistema		Modificación		 (elaboración	Sin Factura	   Pdf		Análisis Clientes
+	Tablas RIPS		Consultas		 /consulta)					Comparativos
+	Definición Usuarios				Recibos de Caja					Anual
+	Numeración inicial 				Movimiento
+          (Atenciones/consecutivos,			Recaudos
+          recibos de caja, prefacturas)			Estados de Cuenta
+
+
+
+
+CARACTERISTICAS:
+Debe ser muy amigable, intuitivo, seguro , confiable, las ayudas deben ser dinámicas, las pantallas ligeras y claras, los menús de los usuarios deben ser personalizados, para cada usuario que se crea en el sistema , se debe permitir marcar que opçiones puede manejar y crea un menú propietario. 
+	
+	
+CAMPOS BD PACIENTES:
+identificación llave única 
+Nombre(s)
+Apellidos
+fecha de nacimiento (aaaa/mm/dd)
+País Nacimiento  --> Tabla con CRUD
+País donde vive  --> Tabla con CRUD
+Tipo de usuario  --> Tabla con CRUD
+Dirección
+Teléfono
+Celular
+Sexo             --> Tabla con CRUD
+Departamento     --> Tabla con CRUD
+Municipio/localidad --> Tabla con CRUD
+correo electrónico
+Estado : Activo - Inactivo
+fecha y hora creación
+Usuario que lo crea
+
+CAMPOS BD CLIENTES
+Código   llave única 
+Nombre/Razón Social
+tipo identificación : nit/cc
+Nro Ide.
+Pais
+Ciudad
+Municipio/localidad
+Dirección 
+teléfono
+correo
+Contacto facturación
+Dirección 
+teléfono
+correo
+Contacto Administrativo
+Dirección 
+teléfono
+correo
+Tarifa Asignada(lista de precios)
+%iva
+%retfte
+Estado : Activo - Inactivo
+fecha y hora creación
+Usuario que lo crea
+
+
+
+CAMPOS BD ATENCIONES/CONSECUTIVOS - ENCABEZADO
+Nro Consecutivo   llave unica
+código cliente
+identificación paciente
+fecha atención
+forma de pago
+Abono cliente
+forma abono cliente
+Saldo Empresa
+estado : Ingresado - Prefacturado - cancelado - anulado
+Fecha y hora Ingreso
+Usuario que ingresa
+
+
+CAMPOS BD ATENCIONES/CONSECUTIVOS - DETALLE
+Nro Consecutivo  
+Secuencia           
+CUPS
+VALOR (Tarifa asignada / Tarifa Particular)
+Consecutivo + Secuencia   llave única
+
+CAMPOS BD SERVICIOS PRESTADOS
+Código CUPS   Llave única
+Descripción
+valor
+estado Activo - Inactivo
+
+CAMPOS BD TARIFAS CLIENTES
+Código CUPS   Llave única
+Descripción
+valor
+
+NOTA : Esta tabla depende de BD SERVICIOS PRESTADOS, no puede existir 
+un servicio en la BD TARIFAS CLIENTES que no exista en la BD SERVICIOS PRESTADOS
+
+Las bases de datos de Prefacturas, recibos de caja y las tablas que se utilizan
+se van creando a medida que avanzamos en el desarrollo del proyecto, estás son algunas
+de las más importantes. 
+
+
+
+
+
+
+
+
+
+
+
+        
+  
+	    

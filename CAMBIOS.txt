@@ -1,0 +1,11 @@
+1.Crear tabla de personas que atienden por atenciones y permitir relacionar 
+  una persona por atención
+2.Generar un archivo excel ordenado por la persona que atiende (al realizarlo
+  vemos un modelo)
+3.Parametrizar bien los campos fijos de los rips (Ver ejemplo RIPS)
+4.Quitar opción rips sin factura
+5.Al generar rips pedir la factura, si la empresa es "PARTIC", debo mostrar
+  los pacientes atendidos en el rango seleccionado y permitir tomar uno y 
+  colocar al frente la factura, se generan archivos por factura y sino tiene
+  factura no se genera RIPS 
+6.Ayuda de países al crear pacientes no funciona bien.

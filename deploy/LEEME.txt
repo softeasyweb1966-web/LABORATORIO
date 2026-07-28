@@ -1,0 +1,54 @@
+============================================
+ LABORATORIO CLINICO - Guia de Instalacion
+============================================
+
+REQUISITOS DEL EQUIPO DESTINO:
+------------------------------
+- Windows 10 o superior (64 bits)
+- PostgreSQL 16 instalado y corriendo
+  Descarga: https://www.postgresql.org/download/windows/
+  IMPORTANTE: Al instalar PostgreSQL use la contrasena: PreventPg2026Local1
+  Puerto: 5432 (por defecto)
+
+PASOS DE INSTALACION:
+---------------------
+1. Instale PostgreSQL 16 si no esta instalado.
+   - Use la contrasena: PreventPg2026Local1 para el usuario postgres.
+   - Deje el puerto en 5432.
+   - No es necesario instalar pgAdmin ni Stack Builder.
+
+2. Copie toda la carpeta "deploy" a la ubicacion deseada
+   (ej: C:\LabClinico\)
+
+3. Ejecute "instalar.bat" como Administrador.
+   - Crea la base de datos "laboratorio_cli"
+   - Restaura los datos
+   - Crea un acceso directo en el escritorio
+
+4. Doble click en "Laboratorio Clinico" del escritorio.
+   - Abre el servidor y el navegador automaticamente.
+
+ACCESO:
+-------
+URL:        http://127.0.0.1:5000
+Usuario:    admin
+Contrasena: Admin2026*
+
+ESTRUCTURA DE ARCHIVOS:
+-----------------------
+deploy/
+  instalar.bat         ← Ejecutar una sola vez para configurar
+  LEEME.txt            ← Este archivo
+  db_backup/
+    laboratorio_cli.sql ← Backup de la base de datos
+  LabClinico/
+    LabClinico.exe      ← Servidor de la aplicacion
+    iniciar.bat         ← Inicia el servidor + navegador
+    .env                ← Configuracion de conexion a BD
+
+NOTAS:
+------
+- El servidor corre en localhost (127.0.0.1:5000)
+- No requiere internet para funcionar
+- PostgreSQL debe estar corriendo antes de iniciar la app
+- Para detener: cerrar la ventana del servidor o Ctrl+C
